@@ -1,0 +1,20 @@
+field,priority,reason_or_definition
+specimen_id,required,Pseudonymous stable ID to keep measurements from the same specimen together
+source_study_or_campaign_id,required,Pseudonymous group ID for independent train and test evaluation
+material_grade,required,316 or D9 or another clearly defined grade
+alloy_heat_id,required,Pseudonymous heat ID to prevent apparent generalization across related specimens
+component_type,required,Cladding or duct or wrapper or other component
+irradiation_type,required,Neutron or ion; primary validation should keep these separate
+facility_code,required,Pseudonymous facility label sufficient for transfer analysis
+dose_dpa,required,Specimen-level displacement damage in dpa with method stated
+irradiation_temperature_c,required,Specimen-level estimate in degrees Celsius; include location and range if uncertain
+volume_change_pct,required,Net measured volume change in percent when this is the target
+measurement_method,required,Density or dimensional or microscopy method and any conversion applied
+measurement_uncertainty_pct,requested,Estimated measurement uncertainty in percentage points
+dose_uncertainty_dpa,requested,Estimated uncertainty in dose
+temperature_uncertainty_c,requested,Estimated uncertainty or range in temperature
+cold_work_pct,requested,Processing state relevant to swelling comparison
+heat_chemistry,requested,Elemental composition or approved summary for the alloy heat
+specimen_location,requested,Axial or radial location coded if exact location cannot be shared
+exposure_history,requested,Relevant irradiation history or approved aggregate summary
+record_provenance,required,Original record citation or internal trace key retained by IGCAR

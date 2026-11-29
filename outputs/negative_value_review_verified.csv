@@ -1,0 +1,17 @@
+point_id,source_file,source_row,figure,dose_dpa,y_value,raw_x_match,raw_y_match,figure_review,disposition
+Fig-5-Square.xlsx::in::2,Fig-5-Square.xlsx,2,5,20.1591511936339,-0.0281690140845078,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FBTR).xlsx::in::2,Fig-6(A)-316 (FBTR).xlsx,2,6A,15.6010230179028,-0.0444444444444442,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::2,Fig-6(A)-316 (FFTF).xlsx,2,6A,5.37084398976981,-0.0444444444444442,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::3,Fig-6(A)-316 (FFTF).xlsx,3,6A,6.39386189258311,-0.133333333333334,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::4,Fig-6(A)-316 (FFTF).xlsx,4,6A,7.67263427109973,-0.0888888888888885,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::5,Fig-6(A)-316 (FFTF).xlsx,5,6A,9.20716112531968,-0.0888888888888885,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::6,Fig-6(A)-316 (FFTF).xlsx,6,6A,9.97442455242966,-0.177777777777778,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::9,Fig-6(A)-316 (FFTF).xlsx,9,6A,11.5089514066496,-0.0444444444444442,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::10,Fig-6(A)-316 (FFTF).xlsx,10,6A,12.7877237851662,-0.133333333333334,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::12,Fig-6(A)-316 (FFTF).xlsx,12,6A,23.0179028132992,-0.0888888888888885,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::13,Fig-6(A)-316 (FFTF).xlsx,13,6A,26.8542199488491,-0.0888888888888885,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(A)-316 (FFTF).xlsx::in::14,Fig-6(A)-316 (FFTF).xlsx,14,6A,26.3427109974424,-0.222222222222223,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(B)-316 (FFTF).xlsx::in::2,Fig-6(B)-316 (FFTF).xlsx,2,6B,6.06351404827859,-0.150375939849627,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(B)-316 (FFTF).xlsx::in::5,Fig-6(B)-316 (FFTF).xlsx,5,6B,8.9592402057776,-0.0751879699248121,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(B)-316 (FFTF).xlsx::in::6,Fig-6(B)-316 (FFTF).xlsx,6,6B,10.5381875741986,-0.0751879699248121,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement
+Fig-6(B)-D9 (FFTF).xlsx::in::2,Fig-6(B)-D9 (FFTF).xlsx,2,6B,41.688654353562,-0.15037593984962,True,True,near_zero_mark_or_digitization_offset,retain_flagged_pending_original_study_measurement

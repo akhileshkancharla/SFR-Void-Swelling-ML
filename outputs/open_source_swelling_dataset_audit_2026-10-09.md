@@ -1,0 +1,42 @@
+# Open-source dataset audit for SFR cladding void swelling
+
+Checked 9 October 2026. Project target: predict **cladding volumetric void swelling (%)** from irradiation dose, temperature and material/processing context, with FBTR/D9 transfer as the motivating case. This was a targeted search of Mendeley Data, Zenodo, Hugging Face/GitHub, IAEA, OSTI and publisher records; it is not a claim that every public repository was indexed.
+
+## Recommendation
+
+1. **Use Korotaev as the first external expansion and published-model benchmark.** Keep it in a separate source table and test by original paper/reactor, rather than treating all 1,063 points as independent. Reproduce its published model on its own data before combining it with our 176 Figure 6 points.
+2. **Use Huang as a second, independently curated comparison.** First resolve the target label (`swelling rate(%)` versus swelling magnitude), neutron fluence-to-dpa conversion, interval-valued temperatures/chemistry, and the difference between the paper's stated sample counts and the released workbooks. Do not silently equate fluence with dpa.
+3. **Use FusionMatDB only for source-checked exploratory augmentation.** Its relevant subset is much smaller than the headline database: 226 austenitic swelling rows, 187 with both dose and temperature. None of those 226 are marked human-reviewed. Mixed ion/neutron records must be separated.
+4. **Keep our FBTR/D9 curves as a held-out local-domain evaluation.** No public table found in this audit supplies a ready, independent, well-documented FBTR D9 cladding dataset with exact pointwise temperature and dose. Public sources therefore strengthen the pilot, but do not eliminate the case for a narrowly scoped IGCAR data request.
+
+## Downloaded and inspected
+
+| Dataset | Actual file inspection | Fit | Main conditions before use |
+|---|---|---|---|
+| [Korotaev, 2024, Mendeley Data](https://data.mendeley.com/datasets/7wx89s4fym/1), linked to the [2025 paper](https://www.sciencedirect.com/science/article/pii/S0927025624006293) | `dataset.csv`: 1,063 rows, 33 columns. Swelling (%), dose (dpa), temperature (°C), alloy composition, cold work, reactor, DOI. 17 distinct non-null DOIs; 208 rows have no DOI; 5 exact duplicate rows. Reactor counts include 828 EBR-II, 54 Phenix, 11 FFTF, **0 FBTR**. No D9-labeled rows. | **High** for broader fast-neutron swelling modelling and an existing model benchmark. 840 rows have non-null alloy, dose, temperature, target, reactor and DOI. | Check each original paper and source series. Do not treat individual points from the same study as independent. Its 11 FFTF rows may overlap published curves already in our sources. Compare target definition and cold-work state. License listed as CC BY 4.0 on repository. |
+| [Huang, 2026, Mendeley Data](https://data.mendeley.com/datasets/2dm43kmctr/1), linked to the [2026 paper](https://www.sciencedirect.com/science/article/abs/pii/S0022311526003521) | `Full_Dataset_Origin.xlsx.xlsx`: **680 rows**, 30 columns, including alloy, temperature, neutron fluence in 10²² n/cm², target labelled `swelling rate(%)`, composition, processing fields, source citation. 11 distinct citation strings; 14 exact duplicate rows; 151 interval-valued temperature cells; 529 rows have at least one range/qualifier in chemistry. No D9-labeled rows. `External_Validation_Data.xlsx`: 26 rows, mostly HFIR; no exact match to the full workbook on alloy, temperature, fluence and target. | **Medium to high** as a separate fluence-based comparison and source bibliography; stronger after harmonisation. | Paper describes ~660 EBR-II records and a 52-point held-out set, while released workbooks contain 680 and 26 rows. Clarify split/provenance before borrowing validation claims. The target label likely denotes cumulative swelling magnitude in some records, but verify from original publications. A material/spectrum-specific conversion is needed before dpa-based pooling. License listed as CC BY 4.0. |
+| [FusionMatDB, Hugging Face](https://huggingface.co/datasets/Khalizo/fusionmatdb) / [GitHub](https://github.com/CallumJMac/fusionmatdb) | Downloaded `fusionmatdb.parquet`: 22,250 total rows; 2,066 with a volumetric swelling value; **226** austenitic swelling rows, **187** with both dose and irradiation temperature; 50 austenitic rows have `316` in the name, 0 have `D9`. 17 source-document IDs in the austenitic swelling subset. All 226 show `reviewed_by_human=False`; 7 have negative swelling. | **Exploratory only** until manually checked against page-level source. | Dataset card says VLM extraction was spot-checked, not systematically verified; its license is marked **mixed**. It also blends irradiation modes, including ion beam. The 22,269 headline on GitHub differs from the downloaded 22,250-row table. Do not train with unreviewed values or assume one license covers all underlying reports. |
+
+The downloaded research copies are in [`research/open_datasets`](../research/open_datasets). They are **not** merged into `cleaned_dataset`.
+
+## Useful, but not direct training data
+
+| Source | Use | Why it is not a direct match |
+|---|---|---|
+| [Jin et al. onset-dose data, Zenodo](https://zenodo.org/records/2612909) | Incubation-dose benchmark and feature inspiration. | Target is swelling **onset/incubation dose**, not pointwise swelling magnitude. |
+| [IAEA fuel experimental database](https://data.iaea.org/pages/the-iaea-fuel-database) and [FBTR MOX cladding report](https://www-pub.iaea.org/MTCD/Publications/PDF/SupplementaryMaterials/P1665CD/Track5_Fuels.pdf) | Independent context and manually checked sanity points. | Fuel-performance records mix fuel swelling, clad deformation, creep and cladding swelling. The public FBTR report provides selected measurements and figures, not a ready pointwise training table with all requested metadata. |
+| [ASTM FFTF 316/D9 paper](https://store.astm.org/stp33814s.html) | Original-source provenance and qualitative cross-check. | Paper/figures rather than a freely reusable machine-readable table. Its source may overlap digitized Figure 6 data. |
+| [NRC NUREG/CR-7128](https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-contractors/cr7128) | External low-swelling sanity case. | PDF/report; limited directly comparable, pointwise cladding swelling table. |
+
+## What this changes in our pitch
+
+The claim that published work predicts **only** incubation dose or that nobody has modeled complete swelling curves is now incorrect. [Korotaev and Yanilkin](https://www.sciencedirect.com/science/article/pii/S0927025624006293) explicitly predict swelling magnitude across dose, temperature and composition; [Huang et al.](https://www.sciencedirect.com/science/article/abs/pii/S0022311526003521) also predict swelling from irradiation conditions and alloy chemistry. Our defensible gap is **source- and facility-held-out transfer to FBTR/D9, calibrated uncertainty, traceable digitization, and exact operating metadata**. Do not compare their published error figures directly with our Figure 6 score: targets, samples and splits differ.
+
+## Proposed next experiment
+
+1. Freeze each public file version, citation and license in a source manifest; map `swelling (%)`, `dose (dpa)` and temperature only where meanings are verified. Keep provenance and missingness flags.
+2. Check duplicated originating publications across the three sources and our Figure 6 set. Assign a study/series ID before splitting; where provenance is uncertain, exclude that source from a claimed independent test.
+3. Run four cases with one common, simple baseline and identical test definition: our 176 points only; Korotaev only; Korotaev plus our source-disjoint training curves; and Huang as a separate fluence-based comparison. Report per-source MAE/RMSE, bias, high-swelling error and uncertainty coverage, retaining the FBTR/D9 series outside training.
+4. If public-data augmentation helps, ask IGCAR for a small, governed table of **specimen-level** D9/316 swelling, exact dose, exact cladding-wall temperature, irradiation position and method, material heat/chemistry, cold work, uncertainty, and reactor campaign/source ID. Ask for permitted release/analysis conditions rather than assuming the data can be shared publicly.
+
+This audit establishes feasibility candidates and data-quality gates. It does **not** establish an accuracy improvement from adding public data; that requires the source-disjoint experiment above.

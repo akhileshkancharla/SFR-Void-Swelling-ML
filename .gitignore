@@ -1,0 +1,48 @@
+# Installed Python dependencies
+/work/pydeps/
+/work/pip_tmp/
+.venv/
+venv/
+*.whl
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated document previews
+/work/docx_render/
+/work/pitch_render/
+/work/brief_page-1.png
+/work/brief_v2-1.png
+/work/review_figs-13.png
+*.inspect.ndjson
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Temporary files
+*.tmp
+*.log
+~$*
+Thumbs.db
+.DS_Store
+
+# Keep third-party papers and research data
+# in a separate permitted private backup
+*.pdf
+!/outputs/SFR_void_swelling_results_brief.pdf
+!/SFR_ML_Void_Swelling_Project_Roadmap-1.pdf
+/research/open_datasets/
+/Data DIgitization/
+/cleaned_dataset/
+*.zip
+/work/jnm2019.txt
+/work/review2022.txt
